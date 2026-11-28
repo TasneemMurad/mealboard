@@ -4,9 +4,8 @@ import RecipeList from '../components/RecipeList';
 import RecipeBrief from '../components/RecipeBrief';
 import '../App.css';
 
-function HomePage({ searchText, selectedCuisine, sortOrder, onResetFilters }) {
+function HomePage({ searchText, selectedCuisine, sortOrder, onResetFilters, selectedRecipe, onSelectRecipe }) {
   const [recipes] = useState(mockData);
-  const [selectedRecipe, setSelectedRecipe] = useState(null);
   const resultsRef = useRef(null);
 
   const isFiltering =
@@ -62,13 +61,13 @@ function HomePage({ searchText, selectedCuisine, sortOrder, onResetFilters }) {
       ) : (
         <RecipeList
           recipes={sortedRecipes}
-          onSelectRecipe={setSelectedRecipe}
+          onSelectRecipe={onSelectRecipe}
         />
       )}
 
       <RecipeBrief
         recipe={selectedRecipe}
-        onClose={() => setSelectedRecipe(null)}
+        onClose={() => onSelectRecipe(null)}
       />
     </div>
   );

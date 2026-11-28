@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const CUISINES = [
   'Italian',
@@ -16,24 +16,39 @@ function FilterControls({
   searchText,
   onSearchChange,
   selectedCuisine,
-  onCuisineChange,
   sortOrder,
-  onSortChange,
+  onApplyFilters,
+  showFilters,
+  onToggleFilters,
+  onCloseFilters
 }) {
-  const [showFilters, setShowFilters] = useState(false);
+  const [draftCuisine, setDraftCuisine] = useState(selectedCuisine);
+  const [draftSort, setDraftSort] = useState(sortOrder);
+
+  useEffect(() => {
+    setDraftCuisine(selectedCuisine);
+    setDraftSort(sortOrder);
+  }, [selectedCuisine, sortOrder, showFilters]);
+
   const hasActiveFilter = selectedCuisine.length > 0 || sortOrder !== 'none';
+  const hasDraftFilter = draftCuisine.length > 0 || draftSort !== 'none';
 
   const handleCuisineToggle = (cuisine) => {
-    if (selectedCuisine.includes(cuisine)) {
-      onCuisineChange(selectedCuisine.filter((item) => item !== cuisine));
+    if (draftCuisine.includes(cuisine)) {
+      setDraftCuisine(draftCuisine.filter((item) => item !== cuisine));
     } else {
-      onCuisineChange([...selectedCuisine, cuisine]);
+      setDraftCuisine([...draftCuisine, cuisine]);
     }
   };
 
   const handleReset = () => {
-    onCuisineChange([]);
-    onSortChange('none');
+    setDraftCuisine([]);
+    setDraftSort('none');
+  };
+
+  const handleApply = () => {
+    onApplyFilters(draftCuisine, draftSort);
+    onCloseFilters();
   };
 
   return (
@@ -45,10 +60,16 @@ function FilterControls({
         </svg>
 
         <input
-          type="text"
+          type="search"
+          enterKeyHint="search"
           placeholder="Search recipes..."
           value={searchText}
           onChange={(e) => onSearchChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.target.blur();
+            }
+          }}
         />
 
         {searchText && (
@@ -65,7 +86,7 @@ function FilterControls({
         <button
           type="button"
           className={`filter-toggle-btn ${showFilters ? 'active' : ''}`}
-          onClick={() => setShowFilters((prev) => !prev)}
+          onClick={onToggleFilters}
           aria-label="Toggle filters"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -79,7 +100,7 @@ function FilterControls({
         <div className="filter-popover">
           <div className="filter-popover-header">
             <span>Filter & Sort</span>
-            {hasActiveFilter && (
+            {hasDraftFilter && (
               <button type="button" className="reset-filters-btn" onClick={handleReset}>
                 Reset all
               </button>
@@ -91,8 +112,8 @@ function FilterControls({
             <div className="filter-pills">
               <button
                 type="button"
-                className={`filter-pill ${selectedCuisine.length === 0 ? 'selected' : ''}`}
-                onClick={() => onCuisineChange([])}
+                className={`filter-pill ${draftCuisine.length === 0 ? 'selected' : ''}`}
+                onClick={() => setDraftCuisine([])}
               >
                 All Cuisines
               </button>
@@ -101,7 +122,7 @@ function FilterControls({
                 <button
                   key={cuisine}
                   type="button"
-                  className={`filter-pill ${selectedCuisine.includes(cuisine) ? 'selected' : ''}`}
+                  className={`filter-pill ${draftCuisine.includes(cuisine) ? 'selected' : ''}`}
                   onClick={() => handleCuisineToggle(cuisine)}
                 >
                   {cuisine}
@@ -115,22 +136,22 @@ function FilterControls({
             <div className="filter-pills">
               <button
                 type="button"
-                className={`filter-pill ${sortOrder === 'none' ? 'selected' : ''}`}
-                onClick={() => onSortChange('none')}
+                className={`filter-pill ${draftSort === 'none' ? 'selected' : ''}`}
+                onClick={() => setDraftSort('none')}
               >
                 Default
               </button>
               <button
                 type="button"
-                className={`filter-pill ${sortOrder === 'fast' ? 'selected' : ''}`}
-                onClick={() => onSortChange('fast')}
+                className={`filter-pill ${draftSort === 'fast' ? 'selected' : ''}`}
+                onClick={() => setDraftSort('fast')}
               >
                 Shortest first
               </button>
               <button
                 type="button"
-                className={`filter-pill ${sortOrder === 'slow' ? 'selected' : ''}`}
-                onClick={() => onSortChange('slow')}
+                className={`filter-pill ${draftSort === 'slow' ? 'selected' : ''}`}
+                onClick={() => setDraftSort('slow')}
               >
                 Longest first
               </button>
@@ -138,7 +159,7 @@ function FilterControls({
               <button
                 type="button"
                 className="apply-filters-btn"
-                onClick={() => setShowFilters(false)}
+                onClick={handleApply}
               >
                 Apply
               </button>

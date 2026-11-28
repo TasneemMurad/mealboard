@@ -10,6 +10,13 @@ function App() {
   const [searchText, setSearchText] = useState('');
   const [selectedCuisine, setSelectedCuisine] = useState([]);
   const [sortOrder, setSortOrder] = useState('none');
+  const [selectedRecipe, setSelectedRecipe] = useState(null);
+
+  const handleApplyFilters = (newCuisines, newSort) => {
+    setSelectedCuisine(newCuisines);
+    setSortOrder(newSort);
+    setSelectedRecipe(null);
+  };
 
   return (
     <>
@@ -17,9 +24,8 @@ function App() {
         searchText={searchText}
         onSearchChange={setSearchText}
         selectedCuisine={selectedCuisine}
-        onCuisineChange={setSelectedCuisine}
         sortOrder={sortOrder}
-        onSortChange={setSortOrder}
+        onApplyFilters={handleApplyFilters}
       />
       <main>
         <Routes>
@@ -27,6 +33,8 @@ function App() {
             searchText={searchText}
             selectedCuisine={selectedCuisine}
             sortOrder={sortOrder}
+            selectedRecipe={selectedRecipe}
+            onSelectRecipe={setSelectedRecipe}
             onResetFilters={() => {
               setSearchText('');
               setSelectedCuisine([]);

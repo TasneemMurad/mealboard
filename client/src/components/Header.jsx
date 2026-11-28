@@ -8,12 +8,13 @@ function Header({
   selectedCuisine,
   onCuisineChange,
   sortOrder,
-  onSortChange }
+  onApplyFilters }
 ) {
   const [scrollY, setScrollY] = useState(0);
   const location = useLocation();
   const isHomePage = location.pathname === '/';
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,10 +28,26 @@ function Header({
 
   useEffect(() => {
     setMenuOpen(false);
+    setShowFilters(false);
   }, [location.pathname]);
 
-  const isScrolled = !isHomePage || scrollY > 60;
+  const handleToggleMenu = () => {
+    setMenuOpen((prev) => {
+      const next = !prev;
+      if (next) setShowFilters(false);
+      return next;
+    });
+  };
 
+  const handleToggleFilters = () => {
+    setShowFilters((prev) => {
+      const next = !prev;
+      if (next) setMenuOpen(false);
+      return next;
+    });
+  };
+
+  const isScrolled = !isHomePage || scrollY > 60;
   const textOpacity = Math.max(0, 1 - scrollY / 220);
   const textTranslateY = scrollY * 0.25;
 
@@ -44,16 +61,18 @@ function Header({
             searchText={searchText}
             onSearchChange={onSearchChange}
             selectedCuisine={selectedCuisine}
-            onCuisineChange={onCuisineChange}
             sortOrder={sortOrder}
-            onSortChange={onSortChange}
+            onApplyFilters={onApplyFilters}
+            showFilters={showFilters}
+            onToggleFilters={handleToggleFilters}
+            onCloseFilters={() => setShowFilters(false)}
           />
         )}
 
         <button
           type="button"
           className="mobile-menu-btn"
-          onClick={() => setMenuOpen((prev) => !prev)}
+          onClick={handleToggleMenu}
           aria-label="Toggle menu"
         >
           {menuOpen ? '✕' : '☰'}

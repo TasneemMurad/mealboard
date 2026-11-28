@@ -1,5 +1,23 @@
+import { useEffect } from 'react';
+
 function RecipeBrief({ recipe, onClose }) {
+    useEffect(() => {
+        if (!recipe) return;
+        
+        const prevBodyOverflow = document.body.style.overflow;
+        const prevHtmlOverflow = document.documentElement.style.overflow;
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+
+        return () => {
+            document.body.style.overflow = prevBodyOverflow;
+            document.documentElement.style.overflow = prevHtmlOverflow;
+        };
+    }, [recipe]);
+
     if (!recipe) return null;
+
+    const filledStars = Math.round(recipe.rating);
 
     return (
         <div className="brief-backdrop" onClick={onClose}>
@@ -19,7 +37,16 @@ function RecipeBrief({ recipe, onClose }) {
                         <span className="brief-tag">{recipe.cuisine}</span>
                         <span className="brief-tag">{recipe.difficulty}</span>
                         <span className="brief-tag">{recipe.prepTime} mins</span>
-                        <span className="brief-tag">{recipe.rating} / 5</span>
+                        <span className="brief-tag brief-rating-tag">
+                            <span className="stars-group" aria-label={`Rating ${recipe.rating} out of 5`}>
+                                {[1, 2, 3, 4, 5].map((num) => (
+                                    <span key={num} className={num <= filledStars ? 'star filled' : 'star'}>
+                                        ★
+                                    </span>
+                                ))}
+                            </span>
+                            <span>{recipe.rating}</span>
+                        </span>
                     </div>
 
                     <h2>{recipe.title}</h2>
