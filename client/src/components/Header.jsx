@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import FilterControls from './FilterControls';
 
@@ -6,19 +6,20 @@ function Header({
   searchText,
   onSearchChange,
   selectedCuisine,
-  onCuisineChange,
   sortOrder,
-  onApplyFilters }
-) {
+  onApplyFilters,
+}) {
   const [scrollY, setScrollY] = useState(0);
   const location = useLocation();
   const isHomePage = location.pathname === '/';
   const [menuOpen, setMenuOpen] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
+  const headerRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      const currentScroll = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const currentScroll =
+        window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
       setScrollY(currentScroll);
     };
 
@@ -30,6 +31,17 @@ function Header({
     setMenuOpen(false);
     setShowFilters(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleClickOutside = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [menuOpen]);
 
   const handleToggleMenu = () => {
     setMenuOpen((prev) => {
@@ -53,7 +65,7 @@ function Header({
 
   return (
     <>
-      <header className={isScrolled ? 'scrolled' : ''}>
+      <header ref={headerRef} className={isScrolled ? 'scrolled' : ''}>
         <h2>CookShelf</h2>
 
         {isHomePage && (
@@ -74,6 +86,7 @@ function Header({
           className="mobile-menu-btn"
           onClick={handleToggleMenu}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
           {menuOpen ? '✕' : '☰'}
         </button>

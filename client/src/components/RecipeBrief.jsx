@@ -3,17 +3,23 @@ import { useEffect } from 'react';
 function RecipeBrief({ recipe, onClose }) {
     useEffect(() => {
         if (!recipe) return;
-        
+
         const prevBodyOverflow = document.body.style.overflow;
         const prevHtmlOverflow = document.documentElement.style.overflow;
         document.body.style.overflow = 'hidden';
         document.documentElement.style.overflow = 'hidden';
 
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') onClose();
+        };
+        document.addEventListener('keydown', handleKeyDown);
+
         return () => {
             document.body.style.overflow = prevBodyOverflow;
             document.documentElement.style.overflow = prevHtmlOverflow;
+            document.removeEventListener('keydown', handleKeyDown);
         };
-    }, [recipe]);
+    }, [recipe, onClose]);
 
     if (!recipe) return null;
 
@@ -22,7 +28,7 @@ function RecipeBrief({ recipe, onClose }) {
     return (
         <div className="brief-backdrop" onClick={onClose}>
             <div className="brief-card" onClick={(e) => e.stopPropagation()}>
-                <button className="brief-back" onClick={onClose} aria-label="Back to recipes">
+                <button type="button" className="brief-back" onClick={onClose} aria-label="Back to recipes">
                     ← Back
                 </button>
 
@@ -45,7 +51,7 @@ function RecipeBrief({ recipe, onClose }) {
                                     </span>
                                 ))}
                             </span>
-                            <span>{recipe.rating}</span>
+                            <span>{recipe.rating.toFixed(1)}</span>
                         </span>
                     </div>
 

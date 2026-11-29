@@ -37,13 +37,13 @@ function HomePage({ searchText, selectedCuisine, sortOrder, onResetFilters, sele
   return (
     <div ref={resultsRef} className="recipes-section">
       <div className="recipes-section-header">
-        {isFiltering ? (
-          <p className="results-status">
-            Showing <strong>{sortedRecipes.length}</strong>{' '}
-            {sortedRecipes.length === 1 ? 'recipe' : 'recipes'}
-          </p>
-        ) : (
+        {!isFiltering ? (
           <h2 className="section-title">Explore All Recipes</h2>
+        ) : (
+          <p className="results-status">
+            Showing <strong>{filteredRecipes.length}</strong>{' '}
+            {filteredRecipes.length === 1 ? 'recipe' : 'recipes'}
+          </p>
         )}
       </div>
 

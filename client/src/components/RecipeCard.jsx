@@ -1,4 +1,6 @@
 function RecipeCard({ recipe, onSelect }) {
+  const filledStars = Math.round(recipe.rating);
+
   return (
     <div className="recipe-card" onClick={() => onSelect(recipe)}>
       <img src={recipe.imageUrl} alt={recipe.title} />
@@ -38,7 +40,7 @@ function RecipeCard({ recipe, onSelect }) {
             {[1, 2, 3, 4, 5].map((star) => (
               <span
                 key={star}
-                className={star <= recipe.rating ? 'star filled' : 'star'}
+                className={star <= filledStars ? 'star filled' : 'star'}
               >
                 ★
               </span>

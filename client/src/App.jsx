@@ -1,10 +1,18 @@
-import { Routes, Route } from 'react-router-dom'
-import { useState } from 'react'
-import Header from './components/Header'
-import HomePage from './pages/HomePage'
-import LoginPage from './pages/LoginPage'
-import RegisterPage from './pages/RegisterPage'
-import AboutPage from './pages/AboutPage'
+import { useState, useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import Header from './components/Header';
+import HomePage from './pages/HomePage';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import AboutPage from './pages/AboutPage';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 function App() {
   const [searchText, setSearchText] = useState('');
@@ -20,6 +28,7 @@ function App() {
 
   return (
     <>
+      <ScrollToTop />
       <Header
         searchText={searchText}
         onSearchChange={setSearchText}
@@ -29,17 +38,22 @@ function App() {
       />
       <main>
         <Routes>
-          <Route path="/" element={<HomePage
-            searchText={searchText}
-            selectedCuisine={selectedCuisine}
-            sortOrder={sortOrder}
-            selectedRecipe={selectedRecipe}
-            onSelectRecipe={setSelectedRecipe}
-            onResetFilters={() => {
-              setSearchText('');
-              setSelectedCuisine([]);
-              setSortOrder('none');
-            }} />}
+          <Route
+            path="/"
+            element={
+              <HomePage
+                searchText={searchText}
+                selectedCuisine={selectedCuisine}
+                sortOrder={sortOrder}
+                selectedRecipe={selectedRecipe}
+                onSelectRecipe={setSelectedRecipe}
+                onResetFilters={() => {
+                  setSearchText('');
+                  setSelectedCuisine([]);
+                  setSortOrder('none');
+                }}
+              />
+            }
           />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
@@ -47,7 +61,7 @@ function App() {
         </Routes>
       </main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

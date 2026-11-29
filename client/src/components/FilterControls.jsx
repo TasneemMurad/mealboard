@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 const CUISINES = [
   'Italian',
@@ -20,25 +20,47 @@ function FilterControls({
   onApplyFilters,
   showFilters,
   onToggleFilters,
-  onCloseFilters
+  onCloseFilters,
 }) {
   const [draftCuisine, setDraftCuisine] = useState(selectedCuisine);
   const [draftSort, setDraftSort] = useState(sortOrder);
+  const wrapperRef = useRef(null);
 
   useEffect(() => {
     setDraftCuisine(selectedCuisine);
     setDraftSort(sortOrder);
   }, [selectedCuisine, sortOrder, showFilters]);
 
+  useEffect(() => {
+    if (!showFilters) return;
+
+    const handleClickOutside = (e) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target)) {
+        onCloseFilters();
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onCloseFilters();
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [showFilters, onCloseFilters]);
+
   const hasActiveFilter = selectedCuisine.length > 0 || sortOrder !== 'none';
   const hasDraftFilter = draftCuisine.length > 0 || draftSort !== 'none';
 
   const handleCuisineToggle = (cuisine) => {
-    if (draftCuisine.includes(cuisine)) {
-      setDraftCuisine(draftCuisine.filter((item) => item !== cuisine));
-    } else {
-      setDraftCuisine([...draftCuisine, cuisine]);
-    }
+    setDraftCuisine((prev) =>
+      prev.includes(cuisine) ? prev.filter((item) => item !== cuisine) : [...prev, cuisine]
+    );
   };
 
   const handleReset = () => {
@@ -52,7 +74,7 @@ function FilterControls({
   };
 
   return (
-    <div className="header-filter-wrapper">
+    <div className="header-filter-wrapper" ref={wrapperRef}>
       <div className="search-capsule">
         <svg className="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <circle cx="11" cy="11" r="7" />
@@ -66,9 +88,7 @@ function FilterControls({
           value={searchText}
           onChange={(e) => onSearchChange(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              e.target.blur();
-            }
+            if (e.key === 'Enter') e.target.blur();
           }}
         />
 
@@ -88,6 +108,7 @@ function FilterControls({
           className={`filter-toggle-btn ${showFilters ? 'active' : ''}`}
           onClick={onToggleFilters}
           aria-label="Toggle filters"
+          aria-expanded={showFilters}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M4 6h16M7 12h10M10 18h4" strokeLinecap="round" />
@@ -155,16 +176,12 @@ function FilterControls({
               >
                 Longest first
               </button>
-
-              <button
-                type="button"
-                className="apply-filters-btn"
-                onClick={handleApply}
-              >
-                Apply
-              </button>
             </div>
           </div>
+
+          <button type="button" className="apply-filters-btn" onClick={handleApply}>
+            Apply
+          </button>
         </div>
       )}
     </div>
