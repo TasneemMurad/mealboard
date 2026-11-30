@@ -5,6 +5,7 @@ function LoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [submitted, setSubmitted] = useState(false);
+    const [showForgotNotice, setShowForgotNotice] = useState(false);
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -22,6 +23,11 @@ function LoginPage() {
             <div className="login-bg-overlay" aria-hidden="true"/>
             <div className="login-frame">
                 <div className="login-glass-card">
+                    <Link to="/" className="login-back-btn" aria-label="Back to home">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                        </svg>
+                    </Link>
                 <div className="login-brand">
                     <span>CookShelf</span>
                 </div>
@@ -104,12 +110,22 @@ function LoginPage() {
                                     <input type="checkbox" />
                                     <span>Remember me</span>
                                 </label>
- 
-                                <Link to="/forgot-password">
-                                    Forgot Password?
-                                </Link>
- 
-                            </div>
+
+                            <button
+                                type="button"
+                                className="forgot-link-btn"
+                                onClick={() => setShowForgotNotice(true)}
+                                >
+                                Forgot Password?
+                                </button>
+                                </div>
+
+                                {showForgotNotice && (
+                                    <p className="login-notice" role="status">
+                                        Password reset isn't available in this prototype yet.
+                                        It will be add in the next version.
+                                        </p>
+                                        )}
  
                             <button
                                 type="submit"
@@ -122,13 +138,15 @@ function LoginPage() {
  
                     )}
  
-                    <p className="login-switch">
-                        Don't have an account?
-                        {' '}
-                        <Link to="/register">
+                    {!submitted && (
+                        <p className="login-switch">
+                            Don't have an account?
+                            {' '}
+                            <Link to="/register">
                             Register here
-                        </Link>
-                    </p>
+                            </Link>
+                        </p>
+                    )}
  
                 </div>
  

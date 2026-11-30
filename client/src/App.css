@@ -1474,3 +1474,61 @@ header.scrolled .mobile-menu-btn {
     padding-bottom: 16px;
   }
 }
+
+/*Back arrow on auth pages*/
+.login-glass-card {
+  position: relative;
+}
+
+.login-back-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--cs-sand);
+  color: var(--cs-accent-dark);
+  text-decoration: none;
+  box-shadow: var(--cs-shadow-xs);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.login-back-btn:hover {
+ background-color:#ead8c8;
+ transform: translateX(-2px);
+}
+
+.login-back-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.forgot-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--cs-accent-dark);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.forgot-link-btn:hover {
+  text-decoration: underline;
+}
+
+.login-notice {
+  margin: -10px 0 18px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background-color: var(--cs-sand);
+  color: var(--cs-accent-dark);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
