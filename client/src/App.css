@@ -16,9 +16,13 @@
   --cs-sand-warm: linear-gradient(135deg, #e5d4be 0%, #dcc6aa 100%);
   --cs-border: #ede6dc;
   --cs-input-border: #ded5ca;
-  --cs-shadow-sm: 0 4px 12px rgba(57, 39, 30, 0.06);
-  --cs-shadow-md: 0 10px 25px rgba(57, 39, 30, 0.08);
+
+  /* Unified Website Elevation Shadows */
+  --cs-shadow-xs: 0 2px 8px rgba(57, 39, 30, 0.06);
+  --cs-shadow-sm: 0 6px 16px rgba(57, 39, 30, 0.08);
+  --cs-shadow-md: 0 10px 26px rgba(57, 39, 30, 0.09);
   --cs-shadow-lg: 0 18px 40px rgba(57, 39, 30, 0.16);
+  --cs-shadow-accent: 0 6px 16px rgba(128, 67, 41, 0.24);
 }
 
 *,
@@ -106,7 +110,7 @@ header.scrolled {
   background-color: var(--cs-cream) !important;
   color: var(--cs-ink) !important;
   border-bottom: 1px solid var(--cs-border);
-  box-shadow: 0 2px 10px rgba(57, 39, 30, 0.08);
+  box-shadow: var(--cs-shadow-xs);
 }
 
 header.scrolled h2,
@@ -128,7 +132,7 @@ body:has(.about-page) header {
   background-color: var(--cs-cream) !important;
   color: var(--cs-ink) !important;
   border-bottom: 1px solid var(--cs-border);
-  box-shadow: 0 2px 10px rgba(57, 39, 30, 0.08);
+  box-shadow: var(--cs-shadow-xs);
 }
 
 body:has(.about-page) header h2,
@@ -164,7 +168,7 @@ body:has(.login-page) header {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--cs-shadow-sm);
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -239,7 +243,7 @@ body:has(.login-page) header {
 header.scrolled .search-capsule {
   background-color: var(--cs-cream);
   border: 1px solid var(--cs-input-border);
-  box-shadow: 0 2px 10px rgba(57, 39, 30, 0.06);
+  box-shadow: var(--cs-shadow-xs);
 }
 
 header.scrolled .search-capsule .search-icon {
@@ -293,7 +297,7 @@ header.scrolled .mobile-menu-btn {
   background-color: var(--cs-cream);
   border: 1px solid var(--cs-border);
   border-radius: 18px;
-  box-shadow: 0 16px 38px rgba(57, 39, 30, 0.22);
+  box-shadow: var(--cs-shadow-lg);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -384,6 +388,7 @@ header.scrolled .mobile-menu-btn {
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: var(--cs-shadow-accent);
   transition: background-color 0.2s ease;
 }
 
@@ -511,7 +516,7 @@ header.scrolled .mobile-menu-btn {
 .recipe-card:hover {
   transform: translateY(-5px);
   background-color: #ffffff;
-  box-shadow: 0 16px 32px rgba(57, 39, 30, 0.13);
+  box-shadow: var(--cs-shadow-lg);
 }
 
 .recipe-card:active {
@@ -603,7 +608,6 @@ header.scrolled .mobile-menu-btn {
   margin: 20px auto;
   max-width: 440px;
   background-color: var(--cs-card);
-  border: 1.5px solid #ffffff;
   border-radius: 22px;
   box-shadow: var(--cs-shadow-md);
 }
@@ -635,6 +639,7 @@ header.scrolled .mobile-menu-btn {
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: var(--cs-shadow-accent);
   transition: background-color 0.2s ease;
 }
 
@@ -668,8 +673,7 @@ header.scrolled .mobile-menu-btn {
   background-color: var(--cs-cream);
   color: var(--cs-ink);
   border-radius: 22px;
-  border: 1.5px solid #ffffff;
-  box-shadow: 0 24px 60px rgba(57, 39, 30, 0.30);
+  box-shadow: var(--cs-shadow-lg);
 }
 
 .brief-back {
@@ -691,7 +695,7 @@ header.scrolled .mobile-menu-btn {
   align-items: center;
   gap: 5px;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(57, 39, 30, 0.18);
+  box-shadow: var(--cs-shadow-xs);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -765,7 +769,7 @@ header.scrolled .mobile-menu-btn {
 }
 
 /* =========================================================
-   6. ABOUT PAGE
+   6. ABOUT PAGE (BORDERLESS BOXES + UNIFIED SHADOWS)
    ========================================================= */
 .about-page {
   max-width: 1020px;
@@ -782,7 +786,7 @@ header.scrolled .mobile-menu-btn {
   align-items: center;
   gap: 32px;
   background-color: var(--cs-card);
-  border: 1.5px solid #ffffff;
+  border: none;
   border-radius: 26px;
   padding: 28px 32px;
   box-shadow: var(--cs-shadow-md);
@@ -826,7 +830,7 @@ header.scrolled .mobile-menu-btn {
   object-position: center 65%;
   border-radius: 20px;
   display: block;
-  box-shadow: 0 10px 24px rgba(57, 39, 30, 0.14);
+  box-shadow: var(--cs-shadow-md);
 }
 
 .about-floating-pill {
@@ -845,7 +849,7 @@ header.scrolled .mobile-menu-btn {
 
 .about-quote-banner {
   background: var(--cs-sand-warm);
-  border: 1.5px solid #ffffff;
+  border: none;
   color: var(--cs-ink);
   padding: 26px 32px;
   border-radius: 22px;
@@ -865,10 +869,10 @@ header.scrolled .mobile-menu-btn {
 
 .about-features-box {
   background-color: var(--cs-accent-deep);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border: none;
   padding: 26px;
   border-radius: 26px;
-  box-shadow: 0 12px 28px rgba(128, 67, 41, 0.22);
+  box-shadow: var(--cs-shadow-accent);
 }
 
 .about-features-grid {
@@ -879,7 +883,7 @@ header.scrolled .mobile-menu-btn {
 
 .about-feature-card {
   background-color: var(--cs-card);
-  border: 1.5px solid #ffffff;
+  border: none;
   border-radius: 22px;
   padding: 24px 22px;
   box-shadow: var(--cs-shadow-md);
@@ -889,7 +893,7 @@ header.scrolled .mobile-menu-btn {
 .about-feature-card:hover {
   transform: translateY(-4px);
   background-color: #ffffff;
-  box-shadow: 0 16px 32px rgba(57, 39, 30, 0.14);
+  box-shadow: var(--cs-shadow-lg);
 }
 
 .feature-icon-circle {
@@ -928,7 +932,7 @@ header.scrolled .mobile-menu-btn {
   justify-content: space-between;
   gap: 24px;
   background-color: var(--cs-card);
-  border: 1.5px solid #ffffff;
+  border: none;
   border-radius: 24px;
   padding: 28px 32px;
   box-shadow: var(--cs-shadow-md);
@@ -978,7 +982,7 @@ header.scrolled .mobile-menu-btn {
   padding: 10px 18px 10px 10px;
   border-radius: 18px;
   background-color: #ffffff;
-  border: 1px solid var(--cs-border);
+  border: none;
   box-shadow: var(--cs-shadow-sm);
 }
 
@@ -1011,7 +1015,7 @@ header.scrolled .mobile-menu-btn {
 .about-bottom-cta {
   text-align: center;
   background: var(--cs-sand-warm);
-  border: 1.5px solid #ffffff;
+  border: none;
   border-radius: 24px;
   padding: 32px 24px;
   box-shadow: var(--cs-shadow-md);
@@ -1039,7 +1043,7 @@ header.scrolled .mobile-menu-btn {
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 6px 16px rgba(166, 91, 53, 0.25);
+  box-shadow: var(--cs-shadow-accent);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -1110,12 +1114,12 @@ header.scrolled .mobile-menu-btn {
   width: 100%;
   max-width: 430px;
   padding: 38px 34px;
-  background: rgba(255, 253, 249, 0.80);
+  background: rgba(255, 253, 249, 0.82);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 24px;
-  box-shadow: 0 20px 50px rgba(57, 39, 30, 0.20), 0 4px 12px rgba(57, 39, 30, 0.08);
+  box-shadow: var(--cs-shadow-lg);
   text-align: center;
 }
 
@@ -1155,7 +1159,7 @@ header.scrolled .mobile-menu-btn {
   font-size: 14px;
   color: var(--cs-ink);
   background-color: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 2px 6px rgba(57, 39, 30, 0.05);
+  box-shadow: var(--cs-shadow-xs);
   border: 1px solid var(--cs-input-border);
   border-radius: 30px;
   outline: none;
@@ -1216,14 +1220,13 @@ header.scrolled .mobile-menu-btn {
   cursor: pointer;
   text-align: center;
   text-decoration: none;
-  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 6px 16px rgba(166, 91, 53, 0.28);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+  box-shadow: var(--cs-shadow-accent);
 }
 
 .login-btn:hover {
   background: var(--cs-accent-dark);
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(128, 67, 41, 0.24);
 }
 
 .login-success h2 {
@@ -1343,7 +1346,7 @@ header.scrolled .mobile-menu-btn {
     background-color: var(--cs-cream);
     border: 1px solid var(--cs-border);
     border-radius: 14px;
-    box-shadow: 0 12px 30px rgba(57, 39, 30, 0.18);
+    box-shadow: var(--cs-shadow-lg);
   }
 
   header nav.open {
