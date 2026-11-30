@@ -47,13 +47,6 @@ function RegisterPage() {
               >
                 Explore Recipes
               </Link>
- 
-              <p className="login-switch">
-                Already have an account?{' '}
-                <Link to="/login">
-                  Login here
-                </Link>
-              </p>
             </div>
           ) : (
             <>
