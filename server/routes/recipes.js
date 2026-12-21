@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Recipe = require('../models/Recipe');
+const requireAuth = require('../middleware/requireAuth');
 
 const router = express.Router();
 
@@ -34,9 +35,11 @@ router.get('/:id', async (req, res) => {
     }
 });
 
-router.post('/', async (req, res) => {
+router.post('/', requireAuth, async (req, res) => {
+
+
     try {
-        const newRecipe = new Recipe(req.body);
+        const newRecipe = new Recipe({ ...req.body, owner: req.session.userId });
         const savedRecipe = await newRecipe.save();
         res.status(201).json(savedRecipe);
     }
@@ -45,12 +48,25 @@ router.post('/', async (req, res) => {
     }
 });
 
-router.put('/:id', async (req, res) => {
+router.put('/:id', requireAuth, async (req, res) => {
+
     try {
-        const updatedRecipe = await Recipe.findByIdAndUpdate(req.params.id, req.body, {new: true, runValidators: true});
-        if (!updatedRecipe) {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid recipe ID' });
+        }
+        const recipe = await Recipe.findById(req.params.id);
+        if (!recipe) {
             return res.status(404).json({ message: 'Recipe not found' });
         }
+        if (recipe.owner.toString() !== req.session.userId) {
+            return res.status(403).json({ message: 'Not authorized' });
+        }
+        const { owner, ...updates } = req.body;
+        const updatedRecipe = await Recipe.findByIdAndUpdate(
+            req.params.id,
+            updates,
+            { new: true, runValidators: true }
+        );
         res.json(updatedRecipe);
     }
     catch (error) {
@@ -58,13 +74,20 @@ router.put('/:id', async (req, res) => {
     }
 });
 
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', requireAuth, async (req, res) => {
     try {
-        const deletedRecipe = await Recipe.findByIdAndDelete(req.params.id);
-        if (!deletedRecipe) {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({ message: 'Invalid recipe ID' });
+        }
+        const recipe = await Recipe.findById(req.params.id);
+        if (!recipe) {
             return res.status(404).json({ message: 'Recipe not found' });
         }
-        res.json({message: 'Recipe deleted successfully'});
+        if (recipe.owner.toString() !== req.session.userId) {
+            return res.status(403).json({ message: 'Not authorized' });
+        }
+        await Recipe.findByIdAndDelete(req.params.id);
+        res.json({ message: 'Recipe deleted successfully' });
     }
     catch (error) {
         res.status(500).json({ message: error.message });
