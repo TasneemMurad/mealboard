@@ -23,8 +23,9 @@ function RecipeBrief({ recipe, onClose }) {
 
     if (!recipe) return null;
 
-    const filledStars = Math.round(recipe.rating);
-
+const rating = recipe.rating ?? 0;
+    const filledStars = Math.round(rating);
+    const ingredients = recipe.ingredients ?? [];
     return (
         <div className="brief-backdrop" onClick={onClose}>
             <div className="brief-card" onClick={(e) => e.stopPropagation()}>
@@ -44,14 +45,14 @@ function RecipeBrief({ recipe, onClose }) {
                         <span className="brief-tag">{recipe.difficulty}</span>
                         <span className="brief-tag">{recipe.prepTime} mins</span>
                         <span className="brief-tag brief-rating-tag">
-                            <span className="stars-group" aria-label={`Rating ${recipe.rating} out of 5`}>
+                            <span className="stars-group" aria-label={`Rating ${rating} out of 5`}>
                                 {[1, 2, 3, 4, 5].map((num) => (
                                     <span key={num} className={num <= filledStars ? 'star filled' : 'star'}>
                                         ★
                                     </span>
                                 ))}
                             </span>
-                            <span>{recipe.rating.toFixed(1)}</span>
+                            <span>{rating.toFixed(1)}</span>
                         </span>
                     </div>
 
@@ -64,7 +65,7 @@ function RecipeBrief({ recipe, onClose }) {
                     <div className="brief-ingredients">
                         <h3>Ingredients</h3>
                         <ul>
-                            {recipe.ingredients.map((item, index) => (
+                            {ingredients.map((item, index) => (
                                 <li key={index}>{item}</li>
                             ))}
                         </ul>

@@ -1,5 +1,6 @@
 function RecipeCard({ recipe, onSelect }) {
-  const filledStars = Math.round(recipe.rating);
+  const rating = recipe.rating ?? 0;
+  const filledStars = Math.round(rating);
 
   return (
     <div className="recipe-card" onClick={() => onSelect(recipe)}>
@@ -36,7 +37,7 @@ function RecipeCard({ recipe, onSelect }) {
         </div>
 
         <div className="recipe-rating-row">
-          <div className="stars-group" aria-label={`Rating: ${recipe.rating} out of 5`}>
+          <div className="stars-group" aria-label={`Rating: ${rating} out of 5`}>
             {[1, 2, 3, 4, 5].map((star) => (
               <span
                 key={star}
@@ -46,7 +47,7 @@ function RecipeCard({ recipe, onSelect }) {
               </span>
             ))}
           </div>
-          <span className="rating-score">{recipe.rating.toFixed(1)}</span>
+          <span className="rating-score">{rating.toFixed(1)}</span>
           <span className="recipe-author">By {recipe.authorName}</span>
         </div>
       </div>

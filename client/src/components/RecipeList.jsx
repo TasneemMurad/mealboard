@@ -11,7 +11,7 @@ function RecipeList({ recipes, onSelectRecipe }) {
         <div className="recipes-grid">
             {recipes.map((recipe) => (
                 <RecipeCard
-                    key={recipe.id}
+                    key={recipe._id}
                     recipe={recipe}
                     onSelect={onSelectRecipe}
                 />
@@ -19,4 +19,4 @@ function RecipeList({ recipes, onSelectRecipe }) {
         </div>
     )
 }
-export default RecipeList
+export default RecipeList;
