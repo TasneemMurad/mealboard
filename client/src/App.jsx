@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import AboutPage from './pages/AboutPage';
+import { AuthProvider } from './context/AuthContext';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -14,7 +15,7 @@ function ScrollToTop() {
   return null;
 }
 
-function App() {
+function AppContent() {
   const [searchText, setSearchText] = useState('');
   const [selectedCuisine, setSelectedCuisine] = useState([]);
   const [sortOrder, setSortOrder] = useState('none');
@@ -64,4 +65,11 @@ function App() {
   );
 }
 
+function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
+  );
+}
 export default App;

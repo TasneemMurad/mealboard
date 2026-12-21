@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import FilterControls from './FilterControls';
+import { useAuth } from '../context/AuthContext';
 
 function Header({
   searchText,
@@ -15,6 +16,18 @@ function Header({
   const [menuOpen, setMenuOpen] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const headerRef = useRef(null);
+
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+  try {
+    await logout();
+  } finally {
+    setMenuOpen(false);
+    navigate('/');
+  }
+};
 
   useEffect(() => {
     const handleScroll = () => {
@@ -92,11 +105,22 @@ function Header({
         </button>
 
         <nav className={menuOpen ? 'open' : ''}>
-          <NavLink to="/" end>Home</NavLink>
-          <NavLink to="/login">Login</NavLink>
-          <NavLink to="/register">Register</NavLink>
-          <NavLink to="/about">About</NavLink>
-        </nav>
+  <NavLink to="/" end>Home</NavLink>
+  {user ? (
+    <>
+      <span className="nav-user">Hi, {user.name}</span>
+      <button type="button" className="nav-logout-btn" onClick={handleLogout}>
+        Logout
+      </button>
+    </>
+  ) : (
+    <>
+      <NavLink to="/login">Login</NavLink>
+      <NavLink to="/register">Register</NavLink>
+    </>
+  )}
+  <NavLink to="/about">About</NavLink>
+</nav>
       </header>
 
       {isHomePage && (
