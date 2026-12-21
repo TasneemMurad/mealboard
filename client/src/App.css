@@ -1532,3 +1532,63 @@ header.scrolled .mobile-menu-btn {
   line-height: 1.5;
   text-align: left;
 }
+
+/* ---------- Auth: errors & header user ---------- */
+.login-error {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fdecea;
+  color: #a12622;
+  font-size: 13px;
+  text-align: left;
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+header nav .nav-user {
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 12px;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+
+header nav .nav-logout-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+header.scrolled nav .nav-user,
+header.scrolled nav .nav-logout-btn {
+  color: var(--cs-ink);
+  text-shadow: none;
+}
+
+header.scrolled nav .nav-logout-btn {
+  background: var(--cs-sand);
+  border-color: var(--cs-input-border);
+}
+
+@media (max-width: 768px) {
+  header nav .nav-user,
+  header nav .nav-logout-btn {
+    color: var(--cs-ink) !important;
+    text-shadow: none !important;
+  }
+  header nav .nav-logout-btn {
+    background: var(--cs-sand);
+    border-color: var(--cs-input-border);
+    text-align: left;
+  }
+}
