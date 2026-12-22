@@ -108,7 +108,6 @@ function Header({
           <NavLink to="/" end>Home</NavLink>
           {user ? (
             <>
-              <NavLink to="/add-recipe">Add Recipe</NavLink>
               <span className="nav-user">Hi, {user.name}</span>
               <button type="button" className="nav-logout-btn" onClick={handleLogout}>
                 Logout

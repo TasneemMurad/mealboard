@@ -6,7 +6,6 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import AboutPage from './pages/AboutPage';
 import { AuthProvider } from './context/AuthContext';
-import AddRecipePage from './pages/AddRecipePage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -60,7 +59,6 @@ function AppContent() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/add-recipe" element={<AddRecipePage />} />
         </Routes>
       </main>
     </>

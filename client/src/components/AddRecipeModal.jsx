@@ -1,21 +1,22 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { API_URL } from '../config';
 
-function AddRecipePage() {
-    const [title, setTitle] = useState('');
-    const [cuisine, setCuisine] = useState('');
-    const [description, setDescription] = useState('');
-    const [difficulty, setDifficulty] = useState('Easy');
-    const [prepTime, setPrepTime] = useState('');
-    const [rating, setRating] = useState('0');
-    const [imageUrl, setImageUrl] = useState('');
-    const [ingredients, setIngredients] = useState('');
+function AddRecipeModal({ onClose, onRecipeAdded, recipeToEdit, onRecipeUpdated }) {
+    const [title, setTitle] = useState(recipeToEdit?.title || '');
+    const [cuisine, setCuisine] = useState(recipeToEdit?.cuisine || '');
+    const [description, setDescription] = useState(recipeToEdit?.description || '');
+    const [difficulty, setDifficulty] = useState(recipeToEdit?.difficulty || 'Easy');
+    const [prepTime, setPrepTime] = useState(recipeToEdit?.prepTime ?? '');
+    const [rating, setRating] = useState(recipeToEdit?.rating ?? '0');
+    const [imageUrl, setImageUrl] = useState(recipeToEdit?.imageUrl || '');
+    const [ingredients, setIngredients] = useState(
+        Array.isArray(recipeToEdit?.ingredients) ? recipeToEdit.ingredients.join(', ') : ''
+    );
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const { user } = useAuth();
-    const navigate = useNavigate();
+    const isEditMode = Boolean(recipeToEdit);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -39,47 +40,72 @@ function AddRecipePage() {
             authorName: user?.name || 'Anonymous',
         };
 
+        const url = isEditMode
+            ? `${API_URL}/api/recipes/${recipeToEdit._id}`
+            : `${API_URL}/api/recipes`;
+
+        const method = isEditMode ? 'PUT' : 'POST';
+
         try {
-            const res = await fetch(`${API_URL}/api/recipes`, {
-                method: 'POST',
+            const res = await fetch(url, {
+                method,
                 credentials: 'include',
                 headers: {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify(payload)
-            })
+            });
 
             const data = await res.json().catch(() => ({}));
             if (!res.ok) {
-                throw new Error(data.message || 'Failed to add recipe');
+                throw new Error(data.message || `Failed to ${isEditMode ? 'update' : 'add'} recipe`);
             }
-            else {
-                navigate('/');
+
+            if (isEditMode) {
+                onRecipeUpdated(data);
+            } else {
+                onRecipeAdded(data);
             }
-        }
-        catch (err) {
+            onClose();
+        } catch (err) {
             setError(err.message);
-        }
-        finally {
+        } finally {
             setLoading(false);
         }
     }
-    return (
-        <section className="login-page">
-            <img
-                src="/images/Header.jpg"
-                alt="CookShelf background"
-                className="login-bg-img"
-                aria-hidden="true"
-            />
-            <div className="login-bg-overlay" aria-hidden="true" />
-            <div className="login-frame">
-                <div className="login-glass-card">
-                    <div className="login-brand">
-                        <span>CookShelf</span>
-                    </div>
-                    <h1>Add New Recipe</h1>
 
+    useEffect(() => {
+        const prevBodyOverflow = document.body.style.overflow;
+        const prevHtmlOverflow = document.documentElement.style.overflow;
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') onClose();
+        };
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.body.style.overflow = prevBodyOverflow;
+            document.documentElement.style.overflow = prevHtmlOverflow;
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [onClose]);
+
+    return (
+        <div className="brief-backdrop" onClick={onClose}>
+            <div className="brief-card" onClick={(e) => e.stopPropagation()}>
+                <button
+                    type="button"
+                    className="brief-back"
+                    onClick={onClose}
+                    aria-label="Close modal"
+                >
+                    ← Back
+                </button>
+
+                <div className="brief-body">
+                    <h2>{isEditMode ? 'Edit Recipe' : 'Add New Recipe'}</h2>
                     <form onSubmit={handleSubmit} className="login-form">
                         {error && (
                             <p className="login-error" role="alert">
@@ -180,13 +206,13 @@ function AddRecipePage() {
                         </div>
 
                         <button type="submit" className="login-btn" disabled={loading}>
-                            {loading ? 'Saving...' : 'Add Recipe'}
+                            {loading ? 'Saving...' : isEditMode ? 'Save Changes' : 'Add Recipe'}
                         </button>
                     </form>
                 </div>
-            </div>
-        </section>
+            </div >
+        </div>
     );
 }
 
-export default AddRecipePage;
+export default AddRecipeModal;

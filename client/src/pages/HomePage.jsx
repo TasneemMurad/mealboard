@@ -3,12 +3,17 @@ import RecipeList from '../components/RecipeList';
 import RecipeBrief from '../components/RecipeBrief';
 import '../App.css';
 import { API_URL } from '../config';
+import { useAuth } from '../context/AuthContext';
+import AddRecipeModal from '../components/AddRecipeModal';
 
 function HomePage({ searchText, selectedCuisine, sortOrder, onResetFilters, selectedRecipe, onSelectRecipe }) {
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const resultsRef = useRef(null);
+  const { user } = useAuth();
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [editingRecipe, setEditingRecipe] = useState(null);
 
   useEffect(() => {
     const fetchRecipes = async () => {
@@ -66,6 +71,10 @@ function HomePage({ searchText, selectedCuisine, sortOrder, onResetFilters, sele
             {filteredRecipes.length === 1 ? 'recipe' : 'recipes'}
           </p>
         )}
+        {user && (
+          <button type="button" className="add-recipe-btn" onClick={() => setShowAddModal(true)}>
+            + Add Recipe
+          </button>)}
       </div>
 
       {loading ? (
@@ -103,7 +112,31 @@ function HomePage({ searchText, selectedCuisine, sortOrder, onResetFilters, sele
       <RecipeBrief
         recipe={selectedRecipe}
         onClose={() => onSelectRecipe(null)}
+        onRecipeDeleted={(deletedId) =>
+          setRecipes((prev) => prev.filter((r) => r._id !== deletedId))
+        }
+        onEdit={(recipe) => {
+          onSelectRecipe(null);
+          setEditingRecipe(recipe);
+          setShowAddModal(true);
+        }}
       />
+
+      {showAddModal && (
+        <AddRecipeModal
+          recipeToEdit={editingRecipe}
+          onClose={() => {
+            setShowAddModal(false);
+            setEditingRecipe(null);
+          }}
+          onRecipeAdded={(newRecipe) => setRecipes((prev) => [newRecipe, ...prev])}
+          onRecipeUpdated={(updatedRecipe) =>
+            setRecipes((prev) =>
+              prev.map((r) => (r._id === updatedRecipe._id ? updatedRecipe : r))
+            )
+          }
+        />
+      )}
     </div>
   );
 }

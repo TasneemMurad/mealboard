@@ -1,6 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { useAuth } from '../context/AuthContext';
+import { API_URL } from '../config';
 
-function RecipeBrief({ recipe, onClose }) {
+function RecipeBrief({ recipe, onClose, onRecipeDeleted, onEdit }) {
     useEffect(() => {
         if (!recipe) return;
 
@@ -21,17 +23,68 @@ function RecipeBrief({ recipe, onClose }) {
         };
     }, [recipe, onClose]);
 
+    const { user } = useAuth();
+    const [deleting, setDeleting] = useState(false);
+
     if (!recipe) return null;
 
-const rating = recipe.rating ?? 0;
+    const rating = recipe.rating ?? 0;
     const filledStars = Math.round(rating);
     const ingredients = recipe.ingredients ?? [];
+    const isOwner = user && recipe.owner && (
+        recipe.owner === user.id ||
+        recipe.owner === user._id ||
+        recipe.owner._id === user.id ||
+        recipe.owner._id === user._id
+    );
+
+    const handleDelete = async () => {
+        if (deleting) return;
+        const confirmed = window.confirm('Are you sure you want to delete this recipe?');
+        if (!confirmed) return;
+
+        try {
+            setDeleting(true);
+            const res = await fetch(`${API_URL}/api/recipes/${recipe._id}`, {
+                method: 'DELETE',
+                credentials: 'include',
+            });
+
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                throw new Error(data.message || 'Failed to delete recipe');
+            }
+
+            onRecipeDeleted(recipe._id);
+            onClose();
+        } catch (err) {
+            alert(err.message);
+        } finally {
+            setDeleting(false);
+        }
+    };
+
     return (
         <div className="brief-backdrop" onClick={onClose}>
             <div className="brief-card" onClick={(e) => e.stopPropagation()}>
                 <button type="button" className="brief-back" onClick={onClose} aria-label="Back to recipes">
                     ← Back
                 </button>
+
+                {isOwner && (
+                    <div className="brief-actions">
+                        <button
+                            type="button"
+                            className="brief-edit-btn"
+                            onClick={() => onEdit(recipe)}
+                        >
+                            Edit
+                        </button>
+                        <button type="button" className="brief-delete-btn" onClick={handleDelete} disabled={deleting}>
+                            {deleting ? 'Deleting...' : 'Delete Recipe'}
+                        </button>
+                    </div>
+                )}
 
                 <img
                     src={recipe.imageUrl}
