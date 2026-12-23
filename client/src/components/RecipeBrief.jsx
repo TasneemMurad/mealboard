@@ -25,6 +25,7 @@ function RecipeBrief({ recipe, onClose, onRecipeDeleted, onEdit }) {
 
     const { user } = useAuth();
     const [deleting, setDeleting] = useState(false);
+    const [showConfirmDelete, setShowConfirmDelete] = useState(false);
 
     if (!recipe) return null;
 
@@ -40,8 +41,6 @@ function RecipeBrief({ recipe, onClose, onRecipeDeleted, onEdit }) {
 
     const handleDelete = async () => {
         if (deleting) return;
-        const confirmed = window.confirm('Are you sure you want to delete this recipe?');
-        if (!confirmed) return;
 
         try {
             setDeleting(true);
@@ -55,6 +54,7 @@ function RecipeBrief({ recipe, onClose, onRecipeDeleted, onEdit }) {
                 throw new Error(data.message || 'Failed to delete recipe');
             }
 
+            setShowConfirmDelete(false);
             onRecipeDeleted(recipe._id);
             onClose();
         } catch (err) {
@@ -80,9 +80,36 @@ function RecipeBrief({ recipe, onClose, onRecipeDeleted, onEdit }) {
                         >
                             Edit
                         </button>
-                        <button type="button" className="brief-delete-btn" onClick={handleDelete} disabled={deleting}>
-                            {deleting ? 'Deleting...' : 'Delete Recipe'}
+                        <button type="button" className="brief-delete-btn" onClick={() => setShowConfirmDelete(true)} disabled={deleting}>
+                            Delete Recipe
                         </button>
+                    </div>
+                )}
+
+                {showConfirmDelete && (
+                    <div className="confirm-overlay" onClick={(e) => { e.stopPropagation(); setShowConfirmDelete(false); }}>
+                        <div className="confirm-box" onClick={(e) => e.stopPropagation()}>
+                            <h3>Delete Recipe?</h3>
+                            <p>Are you sure you want to delete <strong>{recipe.title}</strong>? This action cannot be undone.</p>
+                            <div className="confirm-buttons">
+                                <button
+                                    type="button"
+                                    className="confirm-cancel-btn"
+                                    onClick={() => setShowConfirmDelete(false)}
+                                    disabled={deleting}
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="button"
+                                    className="confirm-delete-btn"
+                                    onClick={handleDelete}
+                                    disabled={deleting}
+                                >
+                                    {deleting ? 'Deleting...' : 'Delete'}
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 )}
 
