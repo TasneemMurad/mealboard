@@ -32,11 +32,16 @@ function RecipeBrief({ recipe, onClose, onRecipeDeleted, onEdit }) {
     const rating = recipe.rating ?? 0;
     const filledStars = Math.round(rating);
     const ingredients = recipe.ingredients ?? [];
-    const isOwner = user && recipe.owner && (
-        recipe.owner === user.id ||
-        recipe.owner === user._id ||
-        recipe.owner._id === user.id ||
-        recipe.owner._id === user._id
+    const currentUserId = user?.id ?? user?._id;
+    const recipeOwnerId =
+        typeof recipe.owner === 'object' && recipe.owner !== null
+            ? recipe.owner._id ?? recipe.owner.id
+            : recipe.owner;
+
+    const isOwner = Boolean(
+        currentUserId &&
+        recipeOwnerId &&
+        String(currentUserId) === String(recipeOwnerId)
     );
 
     const handleDelete = async () => {
