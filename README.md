@@ -1,43 +1,59 @@
-#  CookShelf - Recipe Browsing App
+# CookShelf - Full-Stack Recipe Browsing & Management App
  
-CookShelf is a responsive React web application built as part of the Web Applications Programming and Engineering (WAPE) course (Milestone 1). It allows users to browse, search, filter, and sort recipes seamlessly across desktop and mobile devices. Recipes come from a local mock data file; there is no backend in this milestone.
+CookShelf is a full-stack MERN web application built for the Web Applications Programming and Engineering (WAPE) course (Milestone 2). Building on the Milestone 1 responsive React interface, it adds a Node.js/Express/MongoDB backend with cookie-based authentication, full recipe CRUD operations, and owner-only authorization.
  
 ## Team Members
 - **Tasneem Murad**
 - **Sawsan Ahmad**
  
-## Features (Milestone 1)
-- **Recipe Browsing Grid:** Responsive card layout displaying recipe images, titles, cuisine types, difficulty levels, prep times, ratings, and authors.
-- **Search & Filter Controls:** Real-time search by recipe title, filtering by cuisine, and sorting by preparation time (shortest/longest first). Search/filter and sort work together on the same result set.
-- **Navigation & Routing:** Client-side routing using `react-router-dom` with a shared header and active link highlighting (`/`, `/login`, `/register`, `/about`).
-- **Authentication UI (placeholders):** `Login` and `Register` forms with controlled inputs, basic validation, confirmation views, and a back arrow to return to the home page. The Login page also includes a "Forgot Password" notice. These are front-end placeholders only; real authentication will be implemented in Milestone 2.
-- **About Page:** Overview of the application and development team.
+## Features
+- **Recipe Browsing & Discovery:** Responsive grid displaying recipe cards (title, cuisine, difficulty, prep time, rating, and author) with real-time search by title, cuisine filtering, and preparation time sorting.
+- **Full Recipe CRUD & Ownership:** Authenticated users can create recipes; only the recipe owner can edit or delete their recipes (enforced on both the client UI and server routes).
+- **Authentication & Sessions:** Registration with `bcryptjs` password hashing, login, logout, and current-user (`/api/auth/me`) endpoints backed by `express-session` and `connect-mongo`.
+- **Navigation & Error Handling:** Shared header reflecting auth state (Login/Register for guests; user greeting and Logout for authenticated users), `/about` page, and `404` handling.
  
 ## Tech Stack
-- **Frontend:** React (functional components and hooks), React Router DOM, Vite, CSS3 (Grid & Flexbox)
+- **Frontend:** React (hooks), React Router DOM, Vite, CSS3 (Grid & Flexbox)
+- **Backend:** Node.js, Express, Mongoose, `express-session`, `connect-mongo`, `bcryptjs`, `cors`, `dotenv`
+- **Database & Hosting:** MongoDB Atlas, Render (Web Service for API + Static Site for Frontend)
  
-## Mock Data
-15 recipes are stored in `src/mockData.js` (fields: `id`, `title`, `cuisine`, `description`, `difficulty`, `prepTime`, `rating`, `ingredients`, `authorName`, `imageUrl`) and loaded into React state.
+## Local Setup Instructions
  
-## How to Run Locally
-1. Navigate to the client directory:
-   bash
-   cd client
-
+### 1. Backend (`server/`)
+1. Navigate to the server directory:
+   ```bash
+   cd server
 2. Install dependencies:
-   bash
+   ```bash
    npm install
-   
-3. Start the development server:
-   bash
+3. Create a local server/.env file(do not commit it) with the backend environment variable names listed below.
+4. Start the API server:
+   ```bash
+   node index.js
+### 2. Frontend (`client/`)
+1. Navigate to the client directory:
+   ```bash
+   cd client
+2. Install dependencies:
+   ```bash
+   npm install
+3. Create local client/.env file if needed (do not commit it),then start Vite:
+   ```bash
    npm run dev
+4. Open the local URL shown in the terminal (usually http://localhost:5173).
 
-4. Open the local URL shown in the terminal (usually `http://localhost:5173`).
- 
-## Links
-- **GitHub Repository:** https://github.com/TasneemMurad/mealboard
-- **Deployed Front End (Render Static Site):** https://mealboard.onrender.com
- 
+## Environment Variables (Names Only)
+ Backend (server/): MONGO_URI, PORT, CLIENT_URL, SESSION_SECRET, NODE_ENV 
+ Frontend (client/): VITE_API_URL 
+## Deployed URLs & Reference
+GitHub Repository: https://github.com/TasneemMurad/mealboard
+Deployed Front End (Render Static Site): https://cookshelf-frontend.onrender.com
+Deployed API Base URL (Render Web Service): https://cookshelf-backend.onrender.com
+ Submitted Commit Hash: 0bc15fa 
+## Contributions Summary
+ Tasneem Murad: Implemented authentication model and routes (User, /api/auth/*), requireAuth middleware, session/cookie setup in index.js, AuthContext, API-connected LoginPage/RegisterPage, header auth state, and deployment/integration support. 
+ Sawsan Ahmad: Implemented Recipe schema and CRUD routes with owner checks, MongoDB Atlas setup, recipe UI integration/forms, and review/testing collaboration.
+
 ## AI Use
-Significant AI-assisted work is declared in [AI-USE.md](./AI-USE.md).
+AI assistance is documented in AI-USE.md.
  
