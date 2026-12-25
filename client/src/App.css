@@ -1,5 +1,5 @@
 /* =========================================================
-   1. GLOBAL TOKENS & BASE RESET
+1. GLOBAL TOKENS & BASE RESET
    ========================================================= */
 :root {
   --cs-ink: #39271e;
@@ -54,7 +54,7 @@ body:has(.login-page) main {
 }
 
 /* =========================================================
-   2. HEADER, NAVIGATION & SEARCH / FILTER CONTROLS
+2. HEADER, NAVIGATION & SEARCH / FILTER CONTROLS
    ========================================================= */
 header {
   position: fixed;
@@ -106,6 +106,25 @@ header nav a.active {
   color: #ffffff;
 }
 
+header nav .nav-user {
+  color: #ffffff;
+  font-weight: 600;
+  padding: 6px 12px;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+
+header nav .nav-logout-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
 header.scrolled {
   background-color: var(--cs-cream) !important;
   color: var(--cs-ink) !important;
@@ -117,6 +136,17 @@ header.scrolled h2,
 header.scrolled nav a {
   color: var(--cs-ink) !important;
   text-shadow: none !important;
+}
+
+header.scrolled nav .nav-user,
+header.scrolled nav .nav-logout-btn {
+  color: var(--cs-ink);
+  text-shadow: none;
+}
+
+header.scrolled nav .nav-logout-btn {
+  background: var(--cs-sand);
+  border-color: var(--cs-input-border);
 }
 
 header.scrolled nav a:hover {
@@ -397,7 +427,7 @@ header.scrolled .mobile-menu-btn {
 }
 
 /* =========================================================
-   3. HOME HERO BANNER
+3. HOME HERO BANNER
    ========================================================= */
 .headerPhoto {
   position: sticky;
@@ -467,10 +497,34 @@ header.scrolled .mobile-menu-btn {
 }
 
 /* =========================================================
-   4. RECIPES GRID, CARDS & EMPTY STATE
+4. RECIPES GRID, CARDS & EMPTY STATE
    ========================================================= */
 .recipes-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
   margin-bottom: 24px;
+}
+
+.add-recipe-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background-color: var(--cs-accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--cs-shadow-accent);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.add-recipe-btn:hover {
+  background-color: var(--cs-accent-dark);
+  transform: translateY(-2px);
 }
 
 .section-title {
@@ -648,7 +702,7 @@ header.scrolled .mobile-menu-btn {
 }
 
 /* =========================================================
-   5. RECIPE QUICK-VIEW MODAL
+5. RECIPE QUICK-VIEW, ADD/EDIT & CONFIRM MODALS
    ========================================================= */
 .brief-backdrop {
   position: fixed;
@@ -704,6 +758,56 @@ header.scrolled .mobile-menu-btn {
   transform: translateX(-2px);
 }
 
+.brief-actions {
+  position: sticky;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  float: right;
+  display: flex;
+  gap: 8px;
+  margin-right: 14px;
+  margin-bottom: -44px;
+}
+
+.brief-edit-btn {
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: none;
+  background: rgba(255, 253, 249, 0.92);
+  color: var(--cs-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--cs-shadow-xs);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.brief-edit-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.brief-delete-btn {
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: none;
+  background: rgba(253, 236, 234, 0.94);
+  color: #a12622;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--cs-shadow-xs);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.brief-delete-btn:hover {
+  background: #f9d5d2;
+  transform: translateY(-1px);
+}
+
 .brief-img {
   width: 100%;
   height: 250px;
@@ -713,6 +817,10 @@ header.scrolled .mobile-menu-btn {
 
 .brief-body {
   padding: 22px 26px 26px;
+}
+
+.brief-card .brief-body > h2:first-child {
+  margin-top: 48px;
 }
 
 .brief-tags {
@@ -768,8 +876,88 @@ header.scrolled .mobile-menu-btn {
   gap: 8px;
 }
 
+/* Delete confirmation modal */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background-color: rgba(57, 39, 30, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.confirm-box {
+  background-color: var(--cs-cream);
+  color: var(--cs-ink);
+  border-radius: 22px;
+  padding: 26px 28px;
+  max-width: 390px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--cs-shadow-lg);
+}
+
+.confirm-box h3 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  color: var(--cs-ink-deep);
+}
+
+.confirm-box p {
+  margin: 0 0 22px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--cs-muted);
+}
+
+.confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.confirm-cancel-btn,
+.confirm-delete-btn {
+  padding: 9px 20px;
+  border-radius: 25px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.confirm-cancel-btn {
+  background-color: var(--cs-sand);
+  color: var(--cs-ink);
+}
+
+.confirm-cancel-btn:hover {
+  background-color: #ead8c8;
+}
+
+.confirm-delete-btn {
+  background-color: #b42318;
+  color: #ffffff;
+}
+
+.confirm-delete-btn:hover {
+  background-color: #912018;
+  transform: translateY(-1px);
+}
+
+.confirm-cancel-btn:disabled,
+.confirm-delete-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 /* =========================================================
-   6. ABOUT PAGE (BORDERLESS BOXES + UNIFIED SHADOWS)
+6. ABOUT PAGE (BORDERLESS BOXES + UNIFIED SHADOWS)
    ========================================================= */
 .about-page {
   max-width: 1020px;
@@ -1053,7 +1241,7 @@ header.scrolled .mobile-menu-btn {
 }
 
 /* =========================================================
-   7. LOGIN & REGISTER PAGES
+7. LOGIN & REGISTER PAGES
    ========================================================= */
 .login-page {
   position: relative;
@@ -1111,6 +1299,7 @@ header.scrolled .mobile-menu-btn {
 }
 
 .login-glass-card {
+  position: relative;
   width: 100%;
   max-width: 430px;
   padding: 38px 34px;
@@ -1121,6 +1310,33 @@ header.scrolled .mobile-menu-btn {
   border-radius: 24px;
   box-shadow: var(--cs-shadow-lg);
   text-align: center;
+}
+
+.login-back-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--cs-sand);
+  color: var(--cs-accent-dark);
+  text-decoration: none;
+  box-shadow: var(--cs-shadow-xs);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.login-back-btn:hover {
+  background-color: #ead8c8;
+  transform: translateX(-2px);
+}
+
+.login-back-btn svg {
+  width: 19px;
+  height: 19px;
 }
 
 .login-glass-card h1 {
@@ -1138,6 +1354,27 @@ header.scrolled .mobile-menu-btn {
   color: var(--cs-muted);
 }
 
+.login-notice {
+  margin: -10px 0 18px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background-color: var(--cs-sand);
+  color: var(--cs-accent-dark);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.login-error {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fdecea;
+  color: #a12622;
+  font-size: 13px;
+  text-align: left;
+}
+
 .login-field {
   margin-bottom: 19px;
   text-align: left;
@@ -1151,7 +1388,9 @@ header.scrolled .mobile-menu-btn {
   color: #49372d;
 }
 
-.login-field input {
+.login-field input,
+.login-field select,
+.login-field textarea {
   display: block;
   width: 100%;
   padding: 14px 17px;
@@ -1166,7 +1405,15 @@ header.scrolled .mobile-menu-btn {
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.login-field input:focus {
+.login-field textarea {
+  border-radius: 18px;
+  min-height: 95px;
+  resize: vertical;
+}
+
+.login-field input:focus,
+.login-field select:focus,
+.login-field textarea:focus {
   border-color: var(--cs-accent);
   box-shadow: 0 0 0 3px rgba(166, 91, 53, 0.14);
 }
@@ -1206,6 +1453,21 @@ header.scrolled .mobile-menu-btn {
   text-decoration: underline;
 }
 
+.forgot-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--cs-accent-dark);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.forgot-link-btn:hover {
+  text-decoration: underline;
+}
+
 .login-btn {
   display: block;
   width: 100%;
@@ -1227,6 +1489,12 @@ header.scrolled .mobile-menu-btn {
 .login-btn:hover {
   background: var(--cs-accent-dark);
   transform: translateY(-2px);
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .login-success h2 {
@@ -1262,7 +1530,7 @@ header.scrolled .mobile-menu-btn {
 }
 
 /* =========================================================
-   8. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+8. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
    ========================================================= */
 @media (max-width: 960px) {
   header {
@@ -1363,6 +1631,18 @@ header.scrolled .mobile-menu-btn {
   header nav a.active {
     background-color: var(--cs-sand) !important;
     color: var(--cs-accent-dark) !important;
+  }
+
+  header nav .nav-user,
+  header nav .nav-logout-btn {
+    color: var(--cs-ink) !important;
+    text-shadow: none !important;
+  }
+
+  header nav .nav-logout-btn {
+    background: var(--cs-sand);
+    border-color: var(--cs-input-border);
+    text-align: left;
   }
 
   .header-filter-wrapper {
@@ -1472,123 +1752,5 @@ header.scrolled .mobile-menu-btn {
     align-items: flex-start;
     padding-top: 16px;
     padding-bottom: 16px;
-  }
-}
-
-/*Back arrow on auth pages*/
-.login-glass-card {
-  position: relative;
-}
-
-.login-back-btn {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  width: 38px;
-  height: 38px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background-color: var(--cs-sand);
-  color: var(--cs-accent-dark);
-  text-decoration: none;
-  box-shadow: var(--cs-shadow-xs);
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.login-back-btn:hover {
- background-color:#ead8c8;
- transform: translateX(-2px);
-}
-
-.login-back-btn svg {
-  width: 19px;
-  height: 19px;
-}
-
-.forgot-link-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--cs-accent-dark);
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.forgot-link-btn:hover {
-  text-decoration: underline;
-}
-
-.login-notice {
-  margin: -10px 0 18px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background-color: var(--cs-sand);
-  color: var(--cs-accent-dark);
-  font-size: 13px;
-  line-height: 1.5;
-  text-align: left;
-}
-
-/* ---------- Auth: errors & header user ---------- */
-.login-error {
-  margin: 0 0 16px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: #fdecea;
-  color: #a12622;
-  font-size: 13px;
-  text-align: left;
-}
-
-.login-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-  transform: none;
-}
-
-header nav .nav-user {
-  color: #ffffff;
-  font-weight: 600;
-  padding: 6px 12px;
-  white-space: nowrap;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
-}
-
-header nav .nav-logout-btn {
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  color: #ffffff;
-  font-family: inherit;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-header.scrolled nav .nav-user,
-header.scrolled nav .nav-logout-btn {
-  color: var(--cs-ink);
-  text-shadow: none;
-}
-
-header.scrolled nav .nav-logout-btn {
-  background: var(--cs-sand);
-  border-color: var(--cs-input-border);
-}
-
-@media (max-width: 768px) {
-  header nav .nav-user,
-  header nav .nav-logout-btn {
-    color: var(--cs-ink) !important;
-    text-shadow: none !important;
-  }
-  header nav .nav-logout-btn {
-    background: var(--cs-sand);
-    border-color: var(--cs-input-border);
-    text-align: left;
   }
 }

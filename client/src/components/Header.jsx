@@ -21,13 +21,13 @@ function Header({
   const navigate = useNavigate();
 
   const handleLogout = async () => {
-  try {
-    await logout();
-  } finally {
-    setMenuOpen(false);
-    navigate('/');
-  }
-};
+    try {
+      await logout();
+    } finally {
+      setMenuOpen(false);
+      navigate('/');
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -105,22 +105,22 @@ function Header({
         </button>
 
         <nav className={menuOpen ? 'open' : ''}>
-  <NavLink to="/" end>Home</NavLink>
-  {user ? (
-    <>
-      <span className="nav-user">Hi, {user.name}</span>
-      <button type="button" className="nav-logout-btn" onClick={handleLogout}>
-        Logout
-      </button>
-    </>
-  ) : (
-    <>
-      <NavLink to="/login">Login</NavLink>
-      <NavLink to="/register">Register</NavLink>
-    </>
-  )}
-  <NavLink to="/about">About</NavLink>
-</nav>
+          <NavLink to="/" end>Home</NavLink>
+          {user ? (
+            <>
+              <span className="nav-user">Hi, {user.name}</span>
+              <button type="button" className="nav-logout-btn" onClick={handleLogout}>
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login">Login</NavLink>
+              <NavLink to="/register">Register</NavLink>
+            </>
+          )}
+          <NavLink to="/about">About</NavLink>
+        </nav>
       </header>
 
       {isHomePage && (
