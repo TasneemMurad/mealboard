@@ -452,13 +452,11 @@ header.scrolled .mobile-menu-btn {
 .headerPhoto-fade-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0.45) 65%,
-    rgba(245, 237, 224, 0.85) 90%,
-    var(--cs-bg) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.45) 65%,
+      rgba(245, 237, 224, 0.85) 90%,
+      var(--cs-bg) 100%);
   pointer-events: none;
 }
 
@@ -715,15 +713,17 @@ header.scrolled .mobile-menu-btn {
   align-items: center;
   justify-content: center;
   padding: 105px 20px 30px;
+  overflow-y: auto;
 }
 
 .brief-card {
   position: relative;
   width: 100%;
   max-width: 560px;
-  max-height: calc(100vh - 135px);
+  max-height: calc(100dvh - 135px);
   margin: 0 auto;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background-color: var(--cs-cream);
   color: var(--cs-ink);
   border-radius: 22px;
@@ -819,7 +819,7 @@ header.scrolled .mobile-menu-btn {
   padding: 22px 26px 26px;
 }
 
-.brief-card .brief-body > h2:first-child {
+.brief-card .brief-body>h2:first-child {
   margin-top: 48px;
 }
 
@@ -1695,12 +1695,14 @@ header.scrolled .mobile-menu-btn {
   }
 
   .brief-backdrop {
-    padding: 115px 14px 20px;
+    padding: 80px 14px 20px;
     align-items: flex-start;
+    overflow-y: auto;
   }
 
   .brief-card {
-    max-height: calc(100vh - 135px);
+    max-height: calc(100dvh - 100px);
+    padding-bottom: 24px;
   }
 
   .login-page {
